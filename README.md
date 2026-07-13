@@ -125,20 +125,27 @@ To allow your AI assistant to interact with your WordPress site, you need two th
    <details>
    <summary><strong>Claude Desktop</strong></summary>
 
+   Claude Desktop's `claude_desktop_config.json` does **not** accept a bare `url` + `headers` remote entry — those are skipped on launch with a *"Some MCP servers could not be loaded"* notice. Bridge the remote endpoint through [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) instead (requires [Node.js](https://nodejs.org/), which provides `npx`).
+
    Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 
    ```json
    {
      "mcpServers": {
        "pro-extended": {
-         "url": "https://your-site.com/wp-json/pro-extended/v1/mcp",
-         "headers": {
-           "Authorization": "Basic YOUR_BASE64_STRING_HERE"
-         }
+         "command": "npx",
+         "args": [
+           "mcp-remote",
+           "https://your-site.com/wp-json/pro-extended/v1/mcp",
+           "--header",
+           "Authorization:Basic YOUR_BASE64_STRING_HERE"
+         ]
        }
      }
    }
    ```
+
+   > **Note**: Keep `Authorization:Basic YOUR_BASE64_STRING_HERE` as a single argument. `mcp-remote` splits each `--header` value on the first colon only, so the `Basic ` scheme (and the space after it) is preserved.
 
    </details>
 

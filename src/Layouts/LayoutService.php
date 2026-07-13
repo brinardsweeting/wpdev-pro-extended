@@ -91,6 +91,16 @@ final class LayoutService
      */
     public function save(int $postId, mixed $data): bool
     {
+        // Tolerate MCP clients that deliver layout data as a JSON-encoded string
+        // rather than a decoded array/object. Without this, wp_json_encode() below
+        // would double-encode the value and Cornerstone would render nothing.
+        if (is_string($data)) {
+            $decoded = json_decode($data, true);
+            if (json_last_error() === JSON_ERROR_NONE) {
+                $data = $decoded;
+            }
+        }
+
         $post = get_post($postId);
 
         if (! $post) {

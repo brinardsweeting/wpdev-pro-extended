@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1-alpha] - 2026-07-13
+
+### Fixed
+
+- **Layout double-encoding**: `create_page` and `deploy_layout` no longer store double-encoded layout data (which caused pages to render blank) when used with MCP clients that do not parse union-typed parameters. `layout_data` now declares a single `array` type instead of a `["array", "object"]` / `["array", "null"]` union, so clients that only auto-parse single-typed `array`/`object` params send it as structured JSON.
+- **Defensive decode**: `LayoutService::save()` now decodes a JSON-string `layout_data` before persisting, so layouts save correctly regardless of how the MCP client serializes the value. `create_page` accepts a JSON string in addition to a decoded array.
+
+### Documentation
+
+- **Claude Desktop setup**: Corrected the README configuration example. Claude Desktop does not accept a bare `url`/`headers` remote entry (it silently skips them); the endpoint must be bridged through `mcp-remote` using `command`/`args`.
+
 ## [1.0.0-alpha] - 2026-02-20
 
 ### Added

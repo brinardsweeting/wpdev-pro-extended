@@ -42,7 +42,7 @@ final class CreatePage implements ToolInterface
                     'description' => 'Optional. Post status. Default: "draft".',
                 ],
                 'layout_data' => [
-                    'type'        => ['array', 'null'],
+                    'type'        => 'array',
                     'description' => 'Optional. Cornerstone layout data (element tree array).',
                 ],
             ],
@@ -81,8 +81,9 @@ final class CreatePage implements ToolInterface
             throw new \RuntimeException('Failed to create page: ' . $postId->get_error_message());
         }
 
-        // Save Cornerstone data if provided.
-        if ($layout !== null && is_array($layout)) {
+        // Save Cornerstone data if provided. Accepts a decoded array or a
+        // JSON-encoded string (LayoutService::save() normalizes the latter).
+        if (! empty($layout)) {
             $this->layouts->save($postId, $layout);
         }
 

@@ -35,7 +35,7 @@ final class DeployLayout implements ToolInterface
                     'description' => 'The WordPress post ID to deploy the layout to.',
                 ],
                 'layout_data' => [
-                    'type'        => ['array', 'object'],
+                    'type'        => 'array',
                     'description' => 'The Cornerstone layout data to deploy.',
                 ],
                 'skip_validation' => [
